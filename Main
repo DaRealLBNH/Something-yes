@@ -1,0 +1,139 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Azmo Scripts",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = "جاري التحميل",
+   LoadingSubtitle = "by azmo",
+   ShowText = "Azmo Scripts", -- for mobile users to unhide rayfield, change if you'd like
+   Theme = "Default", -- Check https://docs.sirius.menu/rayfield/configuration/themes
+
+   ToggleUIKeybind = "K", -- The keybind to toggle the UI visibility (string like "K" or Enum.KeyCode)
+
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false, -- Prevents Rayfield from warning when the script has a version mismatch with the interface
+
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = nil, -- Create a custom folder for your hub/game
+      FileName = "Big Hub"
+   },
+
+   Discord = {
+      Enabled = false, -- Prompt the user to join your Discord server if their executor supports it
+      Invite = "noinvitelink", -- The Discord invite code, do not include discord.gg/. E.g. discord.gg/ ABCD would be ABCD
+      RememberJoins = true -- Set this to false to make them join the discord every time they load it up
+   },
+
+   KeySystem = true, -- Set this to true to use our key system
+   KeySettings = {
+      Title = "Key System",
+      Subtitle = "v0.1",
+      Note = "ادخل سيرفر الديسكورد عشان تاخذ ال key", -- Use this to tell the user how to get a key
+      FileName = "Key", -- It is recommended to use something unique as other scripts using Rayfield may overwrite your key file
+      SaveKey = true, -- The user's key will be saved, but if you change the key, they will be unable to use your script
+      GrabKeyFromSite = false, -- If this is true, set Key below to the RAW site you would like Rayfield to get the key from
+      Key = {"Z4VhECDq04"} -- List of keys that will be accepted by the system, can be RAW file links (pastebin, github etc) or simple strings ("hello","key22")
+   }
+})
+local MainTab = Window:CreateTab("سرقه فوريه", 4483362458) -- Title, Image
+local Section = MainTab:CreateSection("فعل اول زر عند بيتك و ثاني زر قدام بيت الي بتسرقه")
+
+local Button = MainTab:CreateButton({
+   Name = "شيكبوينت ١",
+   Callback = function()
+   local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local oldSigma = workspace:FindFirstChild("Sigma")
+if oldSigma then
+    oldSigma:Destroy()
+end
+local sigma = Instance.new("Part")
+sigma.Name = "Sigma"
+sigma.Size = Vector3.new(1, 1, 1)
+sigma.Anchored = true
+sigma.Color = Color3.fromRGB(0, 255, 0)
+sigma.CanCollide = false
+sigma.Material = Enum.Material.Neon
+sigma.Transparency = 1
+sigma.Position = hrp.Position
+sigma.Parent = workspace
+
+   end,
+})
+local Button = MainTab:CreateButton({
+   Name = "شيك بوينت ٢",
+   Callback = function()
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+
+-- Remove old "Sigma2" part if it exists
+local oldSigma2 = workspace:FindFirstChild("Sigma2")
+if oldSigma2 then
+    oldSigma2:Destroy()
+end
+local sigma2 = Instance.new("Part")
+sigma2.Name = "Sigma2"
+sigma2.Size = Vector3.new(1, 1, 1)
+sigma2.Anchored = true
+sigma2.Color = Color3.fromRGB(0, 0, 255) -- blue (different from Sigma)
+sigma2.CanCollide = false
+sigma2.Material = Enum.Material.Neon
+sigma2.Transparency = 1
+sigma2.Position = hrp.Position
+sigma2.Parent = workspace
+end
+})
+local Button = MainTab:CreateButton({
+   Name = "تنقل ل البيت",
+   Callback = function()
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+local button = Instance.new("TextButton")
+button.Name = "InstantSteal"
+button.Text = "Instant Steal"
+button.Size = UDim2.new(0, 200, 0, 50)
+button.Position = UDim2.new(0.5, -100, 0.8, 0)
+button.BackgroundColor3 = Color3.fromRGB(255, 0, 0) -- Start as red (inactive)
+button.TextColor3 = Color3.fromRGB(255, 255, 255)
+button.Font = Enum.Font.SourceSansBold
+button.TextSize = 24
+button.Parent = screenGui
+local uiCorner = Instance.new("UICorner")
+uiCorner.CornerRadius = UDim.new(0, 12)
+uiCorner.Parent = button
+local active = false
+button.MouseButton1Click:Connect(function()
+    active = not active -- toggle state
+    if active then
+        button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
+        local TweenService = game:GetService("TweenService")
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local sigma2 = workspace:WaitForChild("Sigma2")
+local sigma = workspace:WaitForChild("Sigma")
+local tweenInfo = TweenInfo.new(
+    1, -- Time (1 second)
+    Enum.EasingStyle.Sine,
+    Enum.EasingDirection.Out
+)
+local goal1 = {}
+goal1.CFrame = sigma2.CFrame + Vector3.new(0, 3, 0) -- Move above Sigma2
+local tween1 = TweenService:Create(hrp, tweenInfo, goal1)
+local goal2 = {}
+goal2.CFrame = sigma.CFrame + Vector3.new(0, 3, 0) -- Move above Sigma
+local tween2 = TweenService:Create(hrp, tweenInfo, goal2)
+tween1:Play()
+tween1.Completed:Wait()
+tween2:Play()
+    else
+        button.BackgroundColor3 = Color3.fromRGB(255, 0, 0) -- Red
+        print("Instant Steal: INACTIVE")
+    end
+end)
+
+   end,
+})
